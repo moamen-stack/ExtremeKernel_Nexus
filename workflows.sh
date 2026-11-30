@@ -51,23 +51,18 @@ CLANG_DIR=$PWD/toolchain/neutron_18
 PATH=$CLANG_DIR/bin:$PATH
 
 # Check if toolchain exists
-if [ ! -f "$CLANG_DIR/bin/clang-18" ]; then
+if [ ! -f "$CLANG_DIR/bin/clang" ]; then
     echo "-----------------------------------------------"
     echo "Toolchain not found! Downloading..."
     echo "-----------------------------------------------"
     rm -rf $CLANG_DIR
     mkdir -p $CLANG_DIR
     pushd toolchain/neutron_18 > /dev/null
-    bash <(curl -s "https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman") -S=05012024
-    echo "-----------------------------------------------"
-    echo "Patching toolchain..."
-    echo "-----------------------------------------------"
-    bash <(curl -s "https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman") --patch=glibc
+    bash <(curl -s "https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman") -S=05012024 --noconfirm
     echo "-----------------------------------------------"
     echo "Cleaning up..."
     popd > /dev/null
 fi
-
 MAKE_ARGS="
 LLVM=1 \
 LLVM_IAS=1 \
@@ -127,7 +122,7 @@ if [ -z $KSU_OPTION ]; then
     read -p "Include KernelSU (y/N): " KSU_OPTION
 fi
 
-if [[ "$KSU_OPTION" == "y" ]]; then
+if [[ "$KSU_OPTION" == "y" || "$KSU_OPTION" == "Y" ]]; then
     KSU=ksu.config
 fi
 
